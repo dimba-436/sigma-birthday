@@ -1,0 +1,161 @@
+:root {
+    --primary: #ff003c; /* Neon Red */
+    --bg: #0a0a0a;      /* Deep Black */
+    --text: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 20%, #000 150%);
+    pointer-events: none;
+}
+
+.sigma-container {
+    text-align: center;
+    z-index: 10;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* --- Glitch Effect --- */
+.glitch {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    position: relative;
+    color: #fff;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg);
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #00fff2;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--primary);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+/* --- Photo Frame --- */
+.photo-frame {
+    position: relative;
+    width: 250px;
+    height: 320px;
+    margin: 0 auto 30px;
+    border: 2px solid var(--primary);
+    padding: 10px;
+    background: #111;
+    transform: skewX(-2deg);
+}
+
+.sigma-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%) contrast(120%);
+}
+
+.frame-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    box-shadow: 0 0 30px var(--primary);
+    opacity: 0.3;
+}
+
+/* --- Status Bar --- */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+/* --- Wish Box --- */
+.wish-box {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-left: 4px solid var(--primary);
+    text-align: left;
+}
+
+.sigma-title {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.sigma-text {
+    font-weight: 300;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* --- Neon Button --- */
+.neon-btn {
+    margin-top: 30px;
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 15px 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.neon-btn:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 20px var(--primary);
+}
+
+/* --- Animations --- */
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 20px, 0); }
+    20% { clip: rect(40px, 9999px, 50px, 0); }
+    100% { clip: rect(80px, 9999px, 90px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(50px, 9999px, 60px, 0); }
+    100% { clip: rect(10px, 9999px, 20px, 0); }
+}
